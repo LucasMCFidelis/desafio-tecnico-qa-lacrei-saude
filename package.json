@@ -17,7 +17,7 @@
   "type": "module",
   "devDependencies": {
     "@eslint/js": "^9.39.2",
-    "cypress": "^15.8.1",
+    "cypress": "^16.5.1",
     "eslint": "^9.39.2",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-cypress": "^5.2.0",
@@ -28,16 +28,20 @@
     "typescript-eslint": "^8.50.1"
   },
   "dependencies": {
-    "@badeball/cypress-cucumber-preprocessor": "^24.0.1",
-    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
-    "glob": "^13.0.6"
+    "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8"
   },
   "overrides": {
-    "diff": "^8.0.2",
-    "serialize-javascript": "^7.0.2"
+    "glob": "^14.0.9",
+    "mocha": {
+      "minimatch": "^11.0.8"
+    }
   },
-  "@badeball/cypress-cucumber-preprocessor": {
-    "step_definitions": "cypress/e2e/steps/",
-    "nonGlobalStepDefinitions": false
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": "cypress/e2e/steps/**/*.{js,ts}"
+  },
+  "allowScripts": {
+    "esbuild@0.27.2": true,
+    "cypress@16.5.1": true
   }
 }

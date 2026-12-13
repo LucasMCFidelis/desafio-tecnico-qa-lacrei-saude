@@ -5,8 +5,7 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
 
-    "types": ["cypress", "node", "@badeball/cypress-cucumber-preprocessor"],
-
+    "types": ["cypress", "@badeball/cypress-cucumber-preprocessor"],
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,

@@ -19,10 +19,18 @@ Cypress.Commands.add("login", (emailParam, senhaParam) => {
 });
 
 Cypress.Commands.add("fillCadastreForm", (data: CadastreFormData) => {
-    cy.get('[name="firstName"]').should('be.visible').type(data.firstName);
-    cy.get('[name="lastName"]').should('be.visible').type(data.lastName);
-    cy.get('[name="email"]').should('be.visible').type(data.email);
-    cy.get('[name="email2"]').should('be.visible').type(data.emailConfirmation);
-    cy.get('[name="password1"]').should('be.visible').type(data.password, { log: false });
-    cy.get('[name="password2"]').should('be.visible').type(data.passwordConfirmation, { log: false });
+    if (data.firstName) {
+        cy.get('[name="firstName"]').should('be.visible').type(data.firstName);
+    }
+    if (data.lastName) {
+        cy.get('[name="lastName"]').should('be.visible').type(data.lastName);
+    }
+    if (data.email && data.emailConfirmation) {
+        cy.get('[name="email"]').should('be.visible').clear().type(data.email);
+        cy.get('[name="email2"]').should('be.visible').clear().type(data.emailConfirmation);
+    }
+    if (data.password && data.passwordConfirmation) {
+        cy.get('[name="password1"]').should('be.visible').clear().type(data.password, { log: false });
+        cy.get('[name="password2"]').should('be.visible').clear().type(data.passwordConfirmation, { log: false });
+    }
 });

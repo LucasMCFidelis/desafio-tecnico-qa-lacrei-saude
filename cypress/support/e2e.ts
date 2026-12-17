@@ -1,17 +1,12 @@
-// ***********************************************************
-// This example support/e2e.js is processed and
-// loaded automatically before your test files.
-//
-// This is a great place to put global configuration and
-// behavior that modifies Cypress.
-//
-// You can change the location of this file or turn off
-// automatically serving support files with the
-// 'supportFile' configuration option.
-//
-// You can read more here:
-// https://on.cypress.io/configuration
-// ***********************************************************
+import './commands';
 
-// Import commands.js using ES2015 syntax:
-import "./commands";
+beforeEach(() => {
+    cy.env(['CF_CLIENT_ID', 'CF_CLIENT_SECRET']).then(({ CF_CLIENT_ID, CF_CLIENT_SECRET }) => {
+        if (CF_CLIENT_ID && CF_CLIENT_SECRET) {
+            cy.intercept('https://paciente-staging.lacreisaude.com.br/**', (req) => {
+                req.headers['CF-Access-Client-Id'] = CF_CLIENT_ID;
+                req.headers['CF-Access-Client-Secret'] = CF_CLIENT_SECRET;
+            });
+        }
+    });
+});

@@ -55,6 +55,18 @@ When("preencho os campos senha e confirme sua senha com {string}", (password: st
   });
 });
 
+When("preencho o campo confirme seu e-mail com um valor diferente", () => {
+  cy.fillCadastreForm({
+    emailConfirmation: generateUniqueEmail(),
+  });
+});
+
+When("preencho o campo confirme sua senha com um valor diferente", () => {
+  cy.fillCadastreForm({
+    passwordConfirmation: "diferente@123W",
+  });
+});
+
 When("aceito os termos obrigatórios", () => {
   cy.get('[name="acceptedPrivacyDocument"]').should('be.visible').check();
   cy.get('[name="is18YearsOldOrMore"]').should('be.visible').check();
@@ -74,8 +86,20 @@ Then("devo permanecer na página de cadastro", () => {
 
 Then("devo ver uma mensagem informando que o e-mail já está em uso", () => {
   cy.get('[role="alert"]')
-  .should('be.visible')
-  .and('contain.text', 'Já existe um usuário cadastrado com este endereço de e-mail.');
+    .should('be.visible')
+    .and('contain.text', 'Já existe um usuário cadastrado com este endereço de e-mail.');
+});
+
+Then("devo ver uma mensagem informando que os e-mails não coincidem", () => {
+  cy.get('[role="alert"]')
+    .should('be.visible')
+    .and('contain.text', 'Os e-mails não correspondem, digite novamente.');
+});
+
+Then("devo ver uma mensagem informando que as senhas não coincidem", () => {
+  cy.get('[role="alert"]')
+    .should('be.visible')
+    .and('contain.text', 'Senhas incompatíveis, tente novamente.');
 });
 
 Then("o sistema deve sinalizar que há critérios obrigatórios da senha não atendidos", () => {

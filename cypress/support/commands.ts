@@ -25,12 +25,16 @@ Cypress.Commands.add("fillCadastreForm", (data: CadastreFormData) => {
     if (data.lastName) {
         cy.get('[name="lastName"]').should('be.visible').type(data.lastName);
     }
-    if (data.email && data.emailConfirmation) {
+    if (data.email) {
         cy.get('[name="email"]').should('be.visible').clear().type(data.email);
+    }
+    if (data.emailConfirmation) {
         cy.get('[name="email2"]').should('be.visible').clear().type(data.emailConfirmation);
     }
-    if (data.password && data.passwordConfirmation) {
+    if (data.password) {
         cy.get('[name="password1"]').should('be.visible').clear().type(data.password, { log: false });
+    }
+    if (data.passwordConfirmation) {
         cy.get('[name="password2"]').should('be.visible').clear().type(data.passwordConfirmation, { log: false });
     }
 });

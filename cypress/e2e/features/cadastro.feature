@@ -26,3 +26,19 @@ Funcionalidade: Cadastro de pessoa usuária
     E aceito os termos obrigatórios
     Então o sistema deve sinalizar que há critérios obrigatórios da senha não atendidos
     E o botão de envio do formulário deve estar desabilitado
+
+  Cenário: Validar que o sistema impede o cadastro com e-mails não coincidentes
+    Dado que estou na página de cadastro de pessoa usuária
+    Quando preencho todos os campos obrigatórios com dados válidos
+    E preencho o campo confirme seu e-mail com um valor diferente
+    E aceito os termos obrigatórios
+    Então devo ver uma mensagem informando que os e-mails não coincidem
+    E o botão de envio do formulário deve estar desabilitado
+
+  Cenário: Validar que o sistema impede o cadastro com senhas não coincidentes
+    Dado que estou na página de cadastro de pessoa usuária
+    Quando preencho todos os campos obrigatórios com dados válidos
+    E preencho o campo confirme sua senha com um valor diferente
+    E aceito os termos obrigatórios
+    Então devo ver uma mensagem informando que as senhas não coincidem
+    E o botão de envio do formulário deve estar desabilitado

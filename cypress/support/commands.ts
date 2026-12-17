@@ -1,17 +1,28 @@
+import { CadastreFormData } from "./types";
+
 Cypress.Commands.add("login", (emailParam, senhaParam) => {
-  cy.env(['USER_EMAIL', 'USER_PASSWORD']).then(({ USER_EMAIL, USER_PASSWORD }) => {
-    const email = emailParam || USER_EMAIL;
-    const senha = senhaParam || USER_PASSWORD;
+    cy.env(['USER_EMAIL', 'USER_PASSWORD']).then(({ USER_EMAIL, USER_PASSWORD }) => {
+        const email = emailParam || USER_EMAIL;
+        const senha = senhaParam || USER_PASSWORD;
 
-    cy.session([email, senha], () => {
-      cy.visit('/');
-      cy.get('[name="email"]').should('be.visible').type(email);
-      cy.get('[name="password"]').type(senha, { log: false });
-      cy.get('.sc-f55b6cdd-0 > .sc-kMribo').click();
+        cy.session([email, senha], () => {
+            cy.visit('/');
+            cy.get('[name="email"]').should('be.visible').type(email);
+            cy.get('[name="password"]').type(senha, { log: false });
+            cy.get('.sc-f55b6cdd-0 > .sc-kMribo').click();
 
-      cy.get('.sc-fBWQRz')
-        .should('be.visible')
-        .and('contain.text', 'Boas-vindas à Lacrei Saúde');
+            cy.get('.sc-fBWQRz')
+                .should('be.visible')
+                .and('contain.text', 'Boas-vindas à Lacrei Saúde');
+        });
     });
-  });
+});
+
+Cypress.Commands.add("fillCadastreForm", (data: CadastreFormData) => {
+    cy.get('[name="firstName"]').should('be.visible').type(data.firstName);
+    cy.get('[name="lastName"]').should('be.visible').type(data.lastName);
+    cy.get('[name="email"]').should('be.visible').type(data.email);
+    cy.get('[name="email2"]').should('be.visible').type(data.emailConfirmation);
+    cy.get('[name="password1"]').should('be.visible').type(data.password, { log: false });
+    cy.get('[name="password2"]').should('be.visible').type(data.passwordConfirmation, { log: false });
 });

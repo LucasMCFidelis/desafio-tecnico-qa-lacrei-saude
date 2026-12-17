@@ -32,6 +32,9 @@ jobs:
           install: false
           browser: chrome
           headed: false
+        env:
+          CYPRESS_USER_EMAIL: ${{ secrets.CYPRESS_USER_EMAIL }}
+          CYPRESS_USER_PASSWORD: ${{ secrets.CYPRESS_USER_PASSWORD }}
 
       - name: Upload relatório HTML
         if: always()

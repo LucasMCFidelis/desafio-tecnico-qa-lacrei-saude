@@ -38,7 +38,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: cypress-report-${{ github.run_number }}
-          path: cypress/reports/mochawesome.html
+          path: cypress/reports/
           retention-days: 30
 
       - name: Upload screenshots em caso de falha

@@ -6,6 +6,15 @@ import { createEsbuildPlugin } from "@badeball/cypress-cucumber-preprocessor/esb
 export default defineConfig({
   e2e: {
     baseUrl: "https://paciente-staging.lacreisaude.com.br/",
+
+    reporter: "mochawesome",
+    reporterOptions: {
+      reportDir: "cypress/reports",
+      overwrite: true,
+      html: true,
+      json: false,
+    },
+
     specPattern: "cypress/e2e/features/**/*.feature",
     async setupNodeEvents(
       on: Cypress.PluginEvents,

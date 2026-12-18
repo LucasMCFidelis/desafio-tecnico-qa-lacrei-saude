@@ -9,7 +9,8 @@
     "lint:fix": "eslint . --ext .ts,.js --fix",
     "lint:cypress": "eslint cypress --ext .ts",
     "format": "prettier . --write",
-    "format:check": "prettier . --check"
+    "format:check": "prettier . --check",
+    "generate-reports": "npx mochawesome-merge cypress/reports/json/*.json -o cypress/reports/report.json && npx marge cypress/reports/report.json --reportDir cypress/reports/html --reportFilename report.html --inline"
   },
   "keywords": [],
   "author": "",
@@ -25,6 +26,7 @@
     "eslint-plugin-prettier": "^5.5.5",
     "eslint-plugin-unused-imports": "^4.3.0",
     "mochawesome": "^8.1.1",
+    "mochawesome-merge": "^5.1.1",
     "mochawesome-report-generator": "^6.3.2",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.50.1"

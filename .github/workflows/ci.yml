@@ -36,12 +36,17 @@ jobs:
           CYPRESS_USER_EMAIL: ${{ secrets.CYPRESS_USER_EMAIL }}
           CYPRESS_USER_PASSWORD: ${{ secrets.CYPRESS_USER_PASSWORD }}
 
+      - name: Gerar relatório HTML (Mochawesome)
+        if: always()
+        run: npm run generate-reports
+        continue-on-error: true
+
       - name: Upload relatório HTML
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: cypress-report-${{ github.run_number }}
-          path: cypress/reports/
+          path: cypress/reports/html
           retention-days: 30
 
       - name: Upload screenshots em caso de falha

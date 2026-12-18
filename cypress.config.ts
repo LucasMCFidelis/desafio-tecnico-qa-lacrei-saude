@@ -9,10 +9,10 @@ export default defineConfig({
 
     reporter: "mochawesome",
     reporterOptions: {
-      reportDir: "cypress/reports",
-      overwrite: true,
-      html: true,
-      json: false,
+      reportDir: "cypress/reports/json",
+      overwrite: false,
+      html: false,
+      json: true,
     },
 
     specPattern: "cypress/e2e/features/**/*.feature",

@@ -18,13 +18,15 @@ A página de **Testes** reúne os cenários funcionais e suas visualizações de
 
 ## Escopo da automação
 
-A automação implementada neste repositório cobre o formulário de cadastro de pessoa usuária, com cenários positivos e negativos:
+A automação implementada neste repositório cobre o formulário de cadastro de pessoa usuária e busca de profissionais, com cenários positivos e negativos:
 
 - Cadastro com dados válidos e confirmação do redirecionamento para a verificação de e-mail.
 - Tentativa de cadastro com e-mail já utilizado.
 - Validação de critérios obrigatórios de senha.
 - Validação de e-mails divergentes.
 - Validação de senhas divergentes.
+- Validação da busca de profissional sem preencher o campo de pesquisa.
+- Validação da busca de profissional por termo com acentuação.
 
 Os cenários estão descritos em Gherkin em `cypress/e2e/features/cadastro.feature`, com suas implementações em `cypress/e2e/steps/cadastro.ts`.
 
@@ -187,7 +189,9 @@ Se o problema estiver restrito ao workflow, restaure a versão estável de `.git
 
 ## Uso de IA e Refatoração
 
+Utilizei IA como apoio na revisão e estruturação dos casos de teste funcionais, na análise de trechos HTML, na elaboração dos roteiros de acessibilidade e desempenho e na interpretação dos relatórios Lighthouse. A ferramenta trabalhou exclusivamente com informações fornecidas no chat, sem acesso direto ao ambiente de staging. Também foram utilizadas sugestões de metas de desempenho baseadas nas recomendações do Lighthouse e Core Web Vitals.
 
+Durante o processo, identifiquei e corrigi sugestões que apresentavam comportamentos não confirmados, excesso de escopo, duplicidade de passos, termos diferentes dos utilizados pela plataforma e formatos inadequados. Também ajustei a distribuição da cobertura dos testes e mantive como hipóteses os possíveis problemas que ainda precisavam de validação. Todos os casos foram revisados e executados manualmente por mim no staging, garantindo que os resultados e as evidências correspondessem ao comportamento real da plataforma.
 
 ## Estrutura do projeto
 
@@ -199,8 +203,10 @@ Se o problema estiver restrito ao workflow, restaure a versão estável de `.git
 ├── cypress/
 │   ├── e2e/
 │   │   ├── features/
+│   │   │   ├── busca-profissional.feature
 │   │   │   └── cadastro.feature
 │   │   └── steps/
+│   │       ├── busca-profissional.ts
 │   │       └── cadastro.ts
 │   ├── fixtures/
 │   └── support/

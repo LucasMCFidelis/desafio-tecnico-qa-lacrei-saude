@@ -13,7 +13,7 @@ Cypress.Commands.add("login", (emailParam, senhaParam) => {
 
             cy.get('.sc-fBWQRz')
                 .should('be.visible')
-                .and('contain.text', 'Boas-vindas à Lacrei Saúde');
+                .and('contain.text', 'Boas-vindas à Lacrei Saúde!');
         });
     });
 });

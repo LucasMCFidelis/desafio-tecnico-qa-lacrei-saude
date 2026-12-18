@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+
+# Relatórios e evidências geradas
+cypress/reports/
+cypress/videos/
+cypress/screenshots/
+
+# Arquivos de lock
+package-lock.json

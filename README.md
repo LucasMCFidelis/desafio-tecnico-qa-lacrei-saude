@@ -8,11 +8,11 @@ A documentação dos testes manuais, evidências e demais validações está org
 
 A documentação pública está organizada nas seguintes páginas:
 
-| Conteúdo | Documentação |
-|---|---|
-| Casos de teste e plano de testes | [Testes – Notion](https://app.notion.com/p/4365bc2af18e80d681dce0d64ad60ca8?v=4375bc2af18e80f9bda5000cda981e07) |
-| Bugs e melhorias | [Bugs e Melhorias – Notion](https://app.notion.com/p/4375bc2af18e80fba73bd2971da171ab?v=4375bc2af18e80c4b34a000c6a61df45) |
-| Evidências compartilhadas | [Evidências – Notion](https://app.notion.com/p/4385bc2af18e8053ada0c8483980d31f?v=4385bc2af18e801ab18f000cdd68d14e) |
+| Conteúdo                         | Documentação                                                                                                              |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Casos de teste e plano de testes | [Testes – Notion](https://app.notion.com/p/4365bc2af18e80d681dce0d64ad60ca8?v=4375bc2af18e80f9bda5000cda981e07)           |
+| Bugs e melhorias                 | [Bugs e Melhorias – Notion](https://app.notion.com/p/4375bc2af18e80fba73bd2971da171ab?v=4375bc2af18e80c4b34a000c6a61df45) |
+| Evidências compartilhadas        | [Evidências – Notion](https://app.notion.com/p/4385bc2af18e8053ada0c8483980d31f?v=4385bc2af18e801ab18f000cdd68d14e)       |
 
 A página de **Testes** reúne os cenários funcionais e suas visualizações de acessibilidade, desempenho e responsividade. As evidências são referenciadas pelos testes e pelos registros de bugs e melhorias. A página principal do Notion centraliza a navegação entre essas entregas.
 
@@ -67,11 +67,13 @@ Os testes manuais dos fluxos de cadastro, busca de pessoa profissional e recuper
 3. Crie o arquivo local de variáveis a partir do modelo:
 
    **Windows PowerShell**
+
    ```powershell
    Copy-Item cypress.env.example.json cypress.env.json
    ```
 
    **Linux/macOS**
+
    ```bash
    cp cypress.env.example.json cypress.env.json
    ```
@@ -144,10 +146,10 @@ O pipeline utiliza Node.js 24, instala as dependências com `npm ci` e executa o
 
 Configure em **GitHub → Settings → Secrets and variables → Actions → New repository secret**:
 
-| Secret | Finalidade |
-|---|---|
-| `CYPRESS_USER_EMAIL` | E-mail da conta de teste |
-| `CYPRESS_USER_PASSWORD` | Senha da conta de teste |
+| Secret                  | Finalidade               |
+| ----------------------- | ------------------------ |
+| `CYPRESS_USER_EMAIL`    | E-mail da conta de teste |
+| `CYPRESS_USER_PASSWORD` | Senha da conta de teste  |
 
 O workflow injeta essas variáveis na execução do Cypress. Não inclua credenciais diretamente no código, nos arquivos `.feature`, nos commits ou nos logs.
 

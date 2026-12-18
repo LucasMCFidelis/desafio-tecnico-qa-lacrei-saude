@@ -14,10 +14,12 @@ When("preencho o campo de busca com {string}", (term: string) => {
 });
 
 Then("devo ver a lista de pessoas profissionais disponíveis", () => {
-  let resultCount: Number;
   cy.get("[data-qa-id='main-section-div']")
-    .should("be.visible").then(($mainSection) => {
-      resultCount = parseInt($mainSection.find("span").toArray()[0].textContent);
+    .should("be.visible")
+    .then(($mainSection) => {
+      const resultCount = parseInt(
+        $mainSection.find("span").toArray()[0].textContent,
+      );
       cy.log(`Número de resultados encontrados: ${resultCount}`);
 
       cy.get("#main-content")
